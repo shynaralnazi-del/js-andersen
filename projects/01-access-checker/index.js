@@ -30,3 +30,30 @@ function evaluateAccess(user) {
 console.log(evaluateAccess({ name: "", age: 25, basePrice: 0, hasPromo: true }));
 console.log(evaluateAccess({ name: "Shynar", age: 17, parentalConsent: false }));
 console.log(evaluateAccess({ name: "Ali", age: 65, basePrice: 200 }));
+if (typeof document !== "undefined") {
+  const form = document.getElementById("accessForm");
+  const resultEl = document.getElementById("result");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const user = {
+      name: document.getElementById("nameInput").value,
+      age: document.getElementById("ageInput").value,
+      basePrice: document.getElementById("priceInput").value || 100,
+      hasPromo: document.getElementById("promoInput").checked,
+      parentalConsent: document.getElementById("consentInput").checked,
+    };
+
+    const res = evaluateAccess(user);
+    resultEl.classList.remove("hidden", "allowed", "denied");
+
+    if (res.allowed) {
+      resultEl.classList.add("allowed");
+      resultEl.innerHTML = `<strong>Access Granted</strong><br>User: ${res.name}<br>Final Price: $${res.finalPrice} (${res.tier})`;
+    } else {
+      resultEl.classList.add("denied");
+      resultEl.innerHTML = `<strong>Access Denied</strong><br>User: ${res.name}<br>Reason: ${res.reason}`;
+    }
+  });
+}

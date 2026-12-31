@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Access Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>01 — Access Checker</h1>
+    <p class="subtitle">Check user access, age rules, and promo pricing</p>
+
+    <form id="accessForm" class="card">
+      <label class="field">
+        <span>Name</span>
+        <input type="text" id="nameInput" placeholder="e.g. Ali (optional)" />
+      </label>
+
+      <label class="field">
+        <span>Age</span>
+        <input type="number" id="ageInput" placeholder="e.g. 22" required />
+      </label>
+
+      <label class="field">
+        <span>Base Price ($)</span>
+        <input type="number" id="priceInput" value="100" min="0" />
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" id="promoInput" />
+        Has promo code
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" id="consentInput" />
+        Parental consent (if under 18)
+      </label>
+
+      <button type="submit">Check Access</button>
+    </form>
+
+    <section id="result" class="result hidden"></section>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Catalog</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Mini Catalog</h1>
+
+    <section class="controls">
+      <select id="categoryFilter">
+        <option value="all">All categories</option>
+        <option value="course">Course</option>
+        <option value="tool">Tool</option>
+        <option value="guide">Guide</option>
+      </select>
+
+      <label class="checkbox">
+        <input type="checkbox" id="stockFilter" />
+        In stock only
+      </label>
+
+      <input type="number" id="maxPriceFilter" placeholder="Max price ($)" min="0" />
+    </section>
+
+    <section id="summary" class="summary"></section>
+    <section id="catalogGrid" class="grid"></section>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html> 
